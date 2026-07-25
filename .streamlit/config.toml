@@ -1,0 +1,29 @@
+# Thème de l'application — copie racine pour Streamlit Community Cloud.
+#
+# IMPORTANT : Community Cloud initialise l'app depuis la RACINE du dépôt et ne
+# lit que ce fichier-ci ; il ignore 05_web_app/.streamlit/config.toml (qui reste
+# utilisé pour l'exécution locale depuis 05_web_app/). Garder les deux identiques.
+#
+# Les deux modes clair ET sombre sont définis : Streamlit affiche alors un
+# sélecteur clair / sombre dans son menu (☰ en haut à droite → Settings).
+
+[theme]
+font = "sans-serif"
+baseRadius = "8px"
+
+[theme.light]
+primaryColor = "#C1443F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6F9"
+textColor = "#1F2933"
+borderColor = "#E2E6EC"
+
+[theme.dark]
+primaryColor = "#E86A65"
+backgroundColor = "#12161C"
+secondaryBackgroundColor = "#1C232C"
+textColor = "#E6EDF3"
+borderColor = "#2C333D"
+
+[server]
+maxUploadSize = 50
