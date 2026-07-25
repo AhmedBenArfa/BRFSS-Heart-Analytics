@@ -12,53 +12,56 @@ from __future__ import annotations
 
 import pandas as pd
 
+from utils import i18n
 from utils.modele import estimer
 
-# Chaque scénario : (condition de pertinence, icône, libellé, modifications).
-# Les modifications sont appliquées à une copie du profil.
+# Chaque scénario : (condition, icône, {libellé fr/en}, modifications).
 SCENARIOS = [
     (
         lambda p: p["smoker"] == 1,
         ":material/smoke_free:",
-        "Arrêter de fumer",
+        {"fr": "Arrêter de fumer", "en": "Quit smoking"},
         {"smoker": 0},
     ),
     (
         lambda p: p["phys_activity"] == 0,
         ":material/directions_run:",
-        "Reprendre une activité physique",
+        {"fr": "Reprendre une activité physique",
+         "en": "Take up physical activity"},
         {"phys_activity": 1},
     ),
     (
         lambda p: p["bmi"] >= 25,
         ":material/monitor_weight:",
-        "Atteindre un IMC de 24 (corpulence normale)",
+        {"fr": "Atteindre un IMC de 24 (corpulence normale)",
+         "en": "Reach a BMI of 24 (normal weight)"},
         {"bmi": 24.0},
     ),
     (
         lambda p: p["high_bp"] == 1,
         ":material/cardiology:",
-        "Faire baisser la tension (traitement / hygiène de vie)",
+        {"fr": "Faire baisser la tension (traitement / hygiène de vie)",
+         "en": "Lower blood pressure (treatment / lifestyle)"},
         {"high_bp": 0},
     ),
     (
         lambda p: p["high_chol"] == 1,
         ":material/water_drop:",
-        "Faire baisser le cholestérol",
+        {"fr": "Faire baisser le cholestérol", "en": "Lower cholesterol"},
         {"high_chol": 0},
     ),
     (
         lambda p: (p["fruits"] == 0) or (p["veggies"] == 0),
         ":material/nutrition:",
-        "Fruits et légumes au quotidien",
+        {"fr": "Fruits et légumes au quotidien", "en": "Daily fruit and veg"},
         {"fruits": 1, "veggies": 1},
     ),
-    (
-        lambda p: p["hvy_alcohol"] == 1,
-        ":material/no_drinks:",
-        "Réduire la consommation d'alcool",
-        {"hvy_alcohol": 0},
-    ),
+    # NB : la consommation excessive d'alcool est VOLONTAIREMENT absente des
+    # scénarios. Dans les données BRFSS, elle est associée à un risque plus
+    # FAIBLE (biais de sélection dit « sick quitter » : les personnes déjà
+    # malades arrêtent de boire). Simuler « réduire l'alcool » ferait donc
+    # monter le risque estimé — un conseil médicalement faux. Le conseil
+    # correct (réduire l'alcool est bénéfique) reste dans utils/conseils.py.
 ]
 
 
@@ -75,8 +78,9 @@ def scenarios(profil: pd.DataFrame, risque_actuel: float) -> list[dict]:
     Chaque élément : {icone, libelle, risque, delta}. `delta` est négatif quand
     le changement réduit le risque (le cas attendu).
     """
+    lang = i18n.langue()
     pertinents = [
-        (icone, libelle, modifs)
+        (icone, libelle[lang], modifs)
         for condition, icone, libelle, modifs in SCENARIOS
         if condition(profil.iloc[0])
     ]

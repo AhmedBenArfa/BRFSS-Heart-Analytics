@@ -1,13 +1,26 @@
-# Thème de l'application — cohérent avec la palette du projet
-# (bleu marine pour les éléments neutres, rouge pour ce qui touche au risque).
+# Thème de l'application — palette du projet (rouge = risque, bleu = neutre).
+#
+# Les deux modes clair ET sombre sont définis : Streamlit affiche alors un
+# sélecteur clair / sombre dans son menu (☰ en haut à droite → Settings).
+# Sans les deux, l'application serait verrouillée sur un seul mode.
 
 [theme]
-base = "light"
+font = "sans-serif"
+baseRadius = "8px"
+
+[theme.light]
 primaryColor = "#C1443F"
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F4F6F9"
 textColor = "#1F2933"
-font = "sans serif"
+borderColor = "#E2E6EC"
+
+[theme.dark]
+primaryColor = "#E86A65"
+backgroundColor = "#12161C"
+secondaryBackgroundColor = "#1C232C"
+textColor = "#E6EDF3"
+borderColor = "#2C333D"
 
 [server]
 maxUploadSize = 50

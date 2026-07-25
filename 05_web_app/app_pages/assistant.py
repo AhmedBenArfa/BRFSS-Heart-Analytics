@@ -8,23 +8,18 @@ d'API. Voir utils/faq.py pour la base.
 import streamlit as st
 
 from utils import faq
+from utils.i18n import t
 
-st.caption(
-    "Posez une question sur les variables (cholestérol, IMC…), les valeurs à "
-    "saisir, ou le fonctionnement de l'outil. Réponses issues d'une base "
-    "documentaire vérifiée."
-)
+st.caption(t("assist.intro"))
 
 # --- Historique de conversation -------------------------------------------
+# Le message d'accueil porte un marqueur plutôt qu'un texte figé : il est rendu
+# dans la langue active à chaque affichage, même après un changement de langue.
 
 if "chat_messages" not in st.session_state:
     st.session_state.chat_messages = [{
         "role": "assistant",
-        "content": (
-            "Bonjour 👋 Je peux expliquer les variables du formulaire, ce que "
-            "signifient les résultats, et comment utiliser l'application. "
-            "Choisissez une suggestion ci-dessous ou posez votre question."
-        ),
+        "accueil": True,
         "liees": faq.SUGGESTIONS_INITIALES,
     }]
 
@@ -52,13 +47,13 @@ if "chat_suggestion" in st.session_state:
 for i, msg in enumerate(st.session_state.chat_messages):
     avatar = ":material/robot_2:" if msg["role"] == "assistant" else None
     with st.chat_message(msg["role"], avatar=avatar):
-        st.markdown(msg["content"])
+        st.markdown(t("assist.accueil") if msg.get("accueil") else msg["content"])
 
         # Suggestions liées, uniquement sous le dernier message de l'assistant.
         liees = msg.get("liees", [])
         dernier = i == len(st.session_state.chat_messages) - 1
         if liees and msg["role"] == "assistant" and dernier:
-            st.caption("Questions suggérées :")
+            st.caption(t("assist.suggestions"))
             cols = st.columns(min(len(liees), 3))
             for j, ident in enumerate(liees):
                 entree = faq.entree(ident)
@@ -73,19 +68,16 @@ for i, msg in enumerate(st.session_state.chat_messages):
 
 # --- Saisie libre ---------------------------------------------------------
 
-if question := st.chat_input("Posez votre question…"):
+if question := st.chat_input(t("assist.placeholder")):
     traiter(question)
     st.rerun()
 
 # --- Réinitialisation ------------------------------------------------------
 
 if len(st.session_state.chat_messages) > 1:
-    if st.button("Nouvelle conversation", icon=":material/refresh:"):
+    if st.button(t("assist.nouvelle"), icon=":material/refresh:"):
         del st.session_state.chat_messages
         st.rerun()
 
 st.divider()
-st.caption(
-    "Cet assistant fournit des informations générales et éducatives. Il ne "
-    "remplace pas l'avis d'un professionnel de santé."
-)
+st.caption(t("assist.disclaimer"))

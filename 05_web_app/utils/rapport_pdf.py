@@ -40,6 +40,77 @@ def _l1(texte: str) -> str:
     return texte.encode("latin-1", "replace").decode("latin-1")
 
 
+# Chaînes fixes des PDF, par langue.
+PDF_TXT = {
+    "fr": {
+        "pied_bilan": "Bilan individuel d'estimation du risque",
+        "titre_bilan": "Bilan individuel d'estimation du risque cardiovasculaire",
+        "genere": "Genere le {date}",
+        "resultat": "Resultat de l'estimation",
+        "niveau": "Niveau de risque",
+        "comparaison": "Comparaison a la population",
+        "comparaison_val": "x {ratio} le risque moyen (9,4 %)",
+        "position": "Position parmi vos pairs",
+        "position_val": "{c}e centile (personnes de meme age et sexe)",
+        "profil": "Profil renseigne",
+        "facteurs": "Facteurs les plus influents",
+        "facteurs_txt": "Contribution de chaque facteur a l'ecart par rapport au "
+                        "risque moyen. Un signe + augmente le risque estime, un "
+                        "signe - le diminue.",
+        "conseils": "Conseils de prevention",
+        "avert": "Avertissement : ce document n'est pas un diagnostic medical. "
+                 "L'estimation traduit une association statistique observee dans "
+                 "une population, a un instant donne. Elle ne predit pas la "
+                 "survenue d'un accident cardiaque et ne remplace pas l'avis d'un "
+                 "professionnel de sante.",
+        "pied_lot": "Synthese d'un scoring par lot",
+        "titre_lot": "Synthese d'un scoring par lot",
+        "indicateurs": "Indicateurs cles",
+        "profils_analyses": "Profils analyses",
+        "profils_signales": "Profils signales",
+        "seuil": "Seuil de decision",
+        "risque_moyen": "Risque moyen estime",
+        "distribution": "Distribution des risques estimes",
+        "tranche": "Tranche de risque",
+        "nombre": "Nombre de profils",
+        "plus_exposes": "Profils les plus exposes",
+    },
+    "en": {
+        "pied_bilan": "Individual cardiovascular risk report",
+        "titre_bilan": "Individual cardiovascular risk assessment report",
+        "genere": "Generated on {date}",
+        "resultat": "Assessment result",
+        "niveau": "Risk level",
+        "comparaison": "Comparison to population",
+        "comparaison_val": "x {ratio} the average risk (9.4%)",
+        "position": "Position among peers",
+        "position_val": "{c}th percentile (people of same age and sex)",
+        "profil": "Entered profile",
+        "facteurs": "Most influential factors",
+        "facteurs_txt": "Contribution of each factor to the gap from the average "
+                        "risk. A + sign increases the estimated risk, a - sign "
+                        "lowers it.",
+        "conseils": "Prevention tips",
+        "avert": "Warning: this document is not a medical diagnosis. The estimate "
+                 "reflects a statistical association observed in a population at a "
+                 "single point in time. It does not predict the occurrence of a "
+                 "cardiac event and does not replace the advice of a health "
+                 "professional.",
+        "pied_lot": "Batch scoring summary",
+        "titre_lot": "Batch scoring summary",
+        "indicateurs": "Key indicators",
+        "profils_analyses": "Profiles analyzed",
+        "profils_signales": "Flagged profiles",
+        "seuil": "Decision threshold",
+        "risque_moyen": "Mean estimated risk",
+        "distribution": "Distribution of estimated risk",
+        "tranche": "Risk band",
+        "nombre": "Number of profiles",
+        "plus_exposes": "Most-exposed profiles",
+    },
+}
+
+
 class _Rapport(FPDF):
     def __init__(self, pied: str):
         super().__init__(orientation="P", unit="mm", format="A4")
@@ -92,23 +163,23 @@ def _entete(pdf, sous_titre):
     pdf.set_y(32)
 
 
-def _avertissement(pdf):
+def _avertissement(pdf, lang="fr"):
     pdf.ln(2)
     pdf.set_fill_color(255, 249, 219)
     pdf.set_draw_color(230, 200, 90)
     pdf.set_font("Helvetica", "B", 8.5)
     pdf.set_text_color(120, 90, 0)
-    x0, y0 = pdf.get_x(), pdf.get_y()
     pdf.multi_cell(
-        0, 4.5,
-        _l1("Avertissement : ce document n'est pas un diagnostic medical. "
-            "L'estimation traduit une association statistique observee dans une "
-            "population, a un instant donne. Elle ne predit pas la survenue d'un "
-            "accident cardiaque et ne remplace pas l'avis d'un professionnel de "
-            "sante."),
+        0, 4.5, _l1(PDF_TXT[lang]["avert"]),
         fill=True, border=1, new_x=XPos.LMARGIN, new_y=YPos.NEXT,
     )
     pdf.set_text_color(0, 0, 0)
+
+
+def _nb(valeur: float, lang: str, dec: int = 1) -> str:
+    """Nombre formaté selon la langue (virgule fr / point en)."""
+    brut = f"{valeur:.{dec}f}"
+    return brut if lang == "en" else brut.replace(".", ",")
 
 
 # --------------------------------------------------------------------------- #
@@ -125,65 +196,60 @@ def bilan_individuel(
     contributions: pd.Series,
     conseils: list,
     libelle_variable,
+    lang: str = "fr",
 ) -> bytes:
     """Construit le bilan individuel et renvoie le PDF en octets."""
-    pdf = _Rapport(pied="Bilan individuel d'estimation du risque")
+    T = PDF_TXT[lang]
+    pdf = _Rapport(pied=T["pied_bilan"])
     pdf.add_page()
-    _entete(pdf, "Bilan individuel d'estimation du risque cardiovasculaire")
+    _entete(pdf, T["titre_bilan"])
 
     pdf.set_font("Helvetica", "I", 9)
     pdf.set_text_color(*GRIS)
-    pdf.cell(0, 5, _l1(f"Genere le {date.today().strftime('%d/%m/%Y')}"),
+    pdf.cell(0, 5, _l1(T["genere"].format(date=date.today().strftime("%d/%m/%Y"))),
              new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(0, 0, 0)
 
     # --- Résultat ---
-    pdf.titre("Resultat de l'estimation")
+    pdf.titre(T["resultat"])
     couleur = ROUGE if probabilite >= 0.15 else (VERT if probabilite < 0.05 else MARINE)
+    pct = f"{probabilite * 100:.1f}%" if lang == "en" else \
+        f"{_nb(probabilite * 100, lang)} %"
     pdf.set_font("Helvetica", "B", 26)
     pdf.set_text_color(*couleur)
-    pdf.cell(0, 12, _l1(f"{probabilite * 100:.1f} %".replace(".", ",")),
-             new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+    pdf.cell(0, 12, _l1(pct), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(0, 0, 0)
-    pdf.ligne_cle_valeur("Niveau de risque", niveau)
-    pdf.ligne_cle_valeur(
-        "Comparaison a la population",
-        f"x {ratio:.1f} le risque moyen (9,4 %)".replace(".", ","),
-    )
+    pdf.ligne_cle_valeur(T["niveau"], niveau)
+    pdf.ligne_cle_valeur(T["comparaison"],
+                         T["comparaison_val"].format(ratio=_nb(ratio, lang)))
     if positionnement:
         pdf.ligne_cle_valeur(
-            "Position parmi vos pairs",
-            f"{positionnement['percentile']:.0f}e centile "
-            f"(personnes de meme age et sexe)",
+            T["position"],
+            T["position_val"].format(c=f"{positionnement['percentile']:.0f}"),
         )
 
     # --- Profil ---
-    pdf.titre("Profil renseigne")
+    pdf.titre(T["profil"])
     for cle, valeur in resume_profil.items():
         pdf.ligne_cle_valeur(cle, valeur)
 
     # --- Facteurs contributifs ---
     if contributions is not None and not contributions.empty:
-        pdf.titre("Facteurs les plus influents")
-        pdf.para(
-            "Contribution de chaque facteur a l'ecart par rapport au risque "
-            "moyen. Un signe + augmente le risque estime, un signe - le diminue.",
-            taille=9,
-        )
+        pdf.titre(T["facteurs"])
+        pdf.para(T["facteurs_txt"], taille=9)
         top = contributions.reindex(
             contributions.abs().sort_values(ascending=False).index
         ).head(6)
         for variable, valeur in top.items():
-            signe = "+" if valeur > 0 else "-"
             pdf.set_font("Helvetica", "", 10)
             pdf.set_text_color(*(ROUGE if valeur > 0 else VERT))
-            pdf.cell(8, 5.5, signe)
+            pdf.cell(8, 5.5, "+" if valeur > 0 else "-")
             pdf.set_text_color(0, 0, 0)
             pdf.cell(0, 5.5, _l1(libelle_variable(variable)),
                      new_x=XPos.LMARGIN, new_y=YPos.NEXT)
 
     # --- Conseils ---
-    pdf.titre("Conseils de prevention")
+    pdf.titre(T["conseils"])
     for _icone, titre, message in conseils:
         pdf.set_font("Helvetica", "B", 10)
         pdf.set_text_color(*MARINE)
@@ -193,10 +259,8 @@ def bilan_individuel(
         pdf.multi_cell(0, 4.6, _l1(message), new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         pdf.ln(1.5)
 
-    _avertissement(pdf)
-
-    sortie = pdf.output()
-    return bytes(sortie)
+    _avertissement(pdf, lang)
+    return bytes(pdf.output())
 
 
 # --------------------------------------------------------------------------- #
@@ -211,49 +275,53 @@ def synthese_lot(
     seuil: float,
     distribution: pd.Series,
     top_profils: pd.DataFrame,
+    lang: str = "fr",
 ) -> bytes:
     """Construit la synthèse d'un scoring par lot et renvoie le PDF en octets."""
-    pdf = _Rapport(pied="Synthese d'un scoring par lot")
+    T = PDF_TXT[lang]
+    sep = "," if lang == "en" else " "  # séparateur de milliers
+    pct = (lambda v: f"{v:.1f}%") if lang == "en" else \
+        (lambda v: f"{_nb(v, lang)} %")
+    ent = lambda n: f"{n:,}".replace(",", sep)
+
+    pdf = _Rapport(pied=T["pied_lot"])
     pdf.add_page()
-    _entete(pdf, "Synthese d'un scoring par lot")
+    _entete(pdf, T["titre_lot"])
 
     pdf.set_font("Helvetica", "I", 9)
     pdf.set_text_color(*GRIS)
-    pdf.cell(0, 5, _l1(f"Genere le {date.today().strftime('%d/%m/%Y')}"),
+    pdf.cell(0, 5, _l1(T["genere"].format(date=date.today().strftime("%d/%m/%Y"))),
              new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.set_text_color(0, 0, 0)
 
     # --- Indicateurs clés ---
-    pdf.titre("Indicateurs cles")
-    pdf.ligne_cle_valeur("Profils analyses", f"{nb_total:,}".replace(",", " "))
+    pdf.titre(T["indicateurs"])
+    pdf.ligne_cle_valeur(T["profils_analyses"], ent(nb_total))
     pdf.ligne_cle_valeur(
-        "Profils signales",
-        f"{nb_signales:,}".replace(",", " ")
-        + f"  ({nb_signales / nb_total * 100:.1f} %)".replace(".", ","),
+        T["profils_signales"],
+        f"{ent(nb_signales)}  ({pct(nb_signales / nb_total * 100)})",
     )
-    pdf.ligne_cle_valeur("Seuil de decision",
-                         f"{seuil:.3f}".replace(".", ","))
-    pdf.ligne_cle_valeur("Risque moyen estime",
-                         f"{risque_moyen * 100:.1f} %".replace(".", ","))
+    pdf.ligne_cle_valeur(T["seuil"], _nb(seuil, lang, 3))
+    pdf.ligne_cle_valeur(T["risque_moyen"], pct(risque_moyen * 100))
 
     # --- Distribution ---
-    pdf.titre("Distribution des risques estimes")
+    pdf.titre(T["distribution"])
     pdf.set_font("Helvetica", "B", 9)
     pdf.set_fill_color(*MARINE)
     pdf.set_text_color(255, 255, 255)
-    pdf.cell(60, 6, _l1("Tranche de risque"), fill=True)
-    pdf.cell(40, 6, _l1("Nombre de profils"), fill=True,
+    pdf.cell(60, 6, _l1(T["tranche"]), fill=True)
+    pdf.cell(40, 6, _l1(T["nombre"]), fill=True,
              new_x=XPos.LMARGIN, new_y=YPos.NEXT, align="R")
     pdf.set_text_color(0, 0, 0)
     pdf.set_font("Helvetica", "", 9)
     for i, (tranche, nb) in enumerate(distribution.items()):
         pdf.set_fill_color(*(GRIS_CLAIR if i % 2 == 0 else (255, 255, 255)))
         pdf.cell(60, 5.5, _l1(str(tranche)), fill=True)
-        pdf.cell(40, 5.5, _l1(f"{int(nb):,}".replace(",", " ")), fill=True,
+        pdf.cell(40, 5.5, _l1(ent(int(nb))), fill=True,
                  new_x=XPos.LMARGIN, new_y=YPos.NEXT, align="R")
 
     # --- Profils les plus exposés ---
-    pdf.titre("Profils les plus exposes")
+    pdf.titre(T["plus_exposes"])
     colonnes = list(top_profils.columns)
     largeurs = [30] + [ (160 / (len(colonnes) - 1)) ] * (len(colonnes) - 1)
     pdf.set_font("Helvetica", "B", 8.5)
@@ -270,7 +338,5 @@ def synthese_lot(
             pdf.cell(w, 5.5, _l1(str(valeur)), fill=True, align="C")
         pdf.ln()
 
-    _avertissement(pdf)
-
-    sortie = pdf.output()
-    return bytes(sortie)
+    _avertissement(pdf, lang)
+    return bytes(pdf.output())

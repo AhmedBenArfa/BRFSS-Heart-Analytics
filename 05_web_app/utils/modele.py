@@ -69,20 +69,20 @@ def estimer(profils: pd.DataFrame) -> pd.Series:
 
 
 def niveau_de_risque(probabilite: float) -> tuple[str, str]:
-    """Traduit une probabilité en niveau qualitatif et en couleur.
+    """Niveau qualitatif (clé i18n) et couleur, selon le rapport à la moyenne.
 
-    Les bornes sont exprimées par rapport à la prévalence de référence (9,42 %),
-    ce qui est plus parlant qu'une échelle absolue arbitraire : « deux fois le
-    risque moyen » se comprend mieux que « 19 % ».
+    Renvoie une **clé de traduction** (« niveau.faible »…) plutôt qu'un libellé
+    figé, pour rester compatible avec le changement de langue. La page traduit la
+    clé via i18n.t().
     """
     ratio = probabilite / PREVALENCE_REFERENCE
     if ratio < 0.5:
-        return "Faible", "green"
+        return "niveau.faible", "green"
     if ratio < 1.5:
-        return "Proche de la moyenne", "blue"
+        return "niveau.moyen", "blue"
     if ratio < 3:
-        return "Élevé", "orange"
-    return "Très élevé", "red"
+        return "niveau.eleve", "orange"
+    return "niveau.tres_eleve", "red"
 
 
 @st.cache_resource

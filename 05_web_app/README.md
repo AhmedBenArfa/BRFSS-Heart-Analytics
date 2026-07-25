@@ -7,11 +7,23 @@ le pipeline entraîné dans `04_machine_learning/`.
 
 | Page | Contenu |
 |---|---|
-| **Évaluation du risque** | Formulaire → probabilité, niveau, **positionnement dans la population**, facteurs (SHAP), **simulateur « et si… »**, **conseils ciblés**, **bilan PDF téléchargeable**, historique de session |
+| **Évaluation du risque** | Formulaire → probabilité, niveau, **positionnement**, facteurs (SHAP), **simulateur « et si… »**, **conseils ciblés**, **bilan PDF**, historique + **export / import** |
 | **Tableau de bord** | Vue population : risque par âge, distribution, les 4 profils du data mining, calibration |
+| **Comparateur** | Compare côte à côte plusieurs profils évalués (différences surlignées) |
 | **Scoring par lot** | Import CSV → estimation de masse, distribution, export CSV et **synthèse PDF** |
+| **Équité du modèle** | Performance et calibration par sexe et âge (démarche d'IA responsable) |
 | **Méthodologie** | Modèle, performances, seuil de décision, et limites |
-| **Assistant** | FAQ conversationnelle : explique variables, valeurs et fonctionnalités, avec questions suggérées |
+| **Assistant** | FAQ conversationnelle : explique variables, valeurs et fonctionnalités |
+
+Le **thème clair / sombre** se choisit dans le menu Streamlit (☰ → Settings) :
+les deux modes sont définis dans `.streamlit/config.toml`.
+
+### Sauvegarde sans compte
+
+L'historique des estimations peut être **exporté dans un fichier** puis
+**réimporté** plus tard. Choix délibéré : aucune donnée de santé n'est stockée en
+ligne, aucun compte ni base externe — respect de la vie privée et déploiement
+gratuit préservé.
 
 ## Fonctionnalités clés
 
