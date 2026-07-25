@@ -39,7 +39,7 @@ facteurs les plus déterminants.
 | `02_data_warehouse/` | Schéma en étoile DuckDB, scripts de chargement, exports |
 | `03_power_bi/` | Guide de construction, mesures DAX, captures du rapport |
 | `04_machine_learning/` | Préparation, préprocessing, comparaison de modèles, modèle final |
-| `05_web_app/` | Application Streamlit de prédiction du risque |
+| `05_web_app/` | Application Streamlit bilingue (FR/EN) d'estimation du risque, déployée |
 | `06_rapport/` | Documentations techniques et rapport final (PDF) |
 | `07_presentation/` | Support de présentation HTML |
 | `08_data_mining/` | ACP, clustering, réduction de dimension |
@@ -76,6 +76,12 @@ cd ../02_data_warehouse && python build_star_schema.py
 # 3. Inspection de l'entrepôt
 python explore_warehouse.py                  # tables + volumétrie
 python explore_warehouse.py fact_respondent  # aperçu
+
+# 4. Application web (locale)
+cd ../05_web_app && streamlit run streamlit_app.py
+
+# 5. (Re)génération des documentations PDF
+cd ../06_rapport && python _build_doc_pdf_webapp_technique.py
 ```
 
 ## Conventions du projet
@@ -96,10 +102,10 @@ python explore_warehouse.py fact_respondent  # aperçu
 | 01 — ETL + EDA | ✅ Terminé |
 | 02 — Entrepôt de données | ✅ Terminé |
 | 03 — Power BI | ✅ Terminé (rapport 6 pages, captures dans `03_power_bi/screenshots/`) |
-| 04 — Machine Learning | ✅ Terminé (XGBoost, ROC-AUC 0,850 sur test) |
+| 04 — Machine Learning | ✅ Terminé (XGBoost, ROC-AUC 0,851 sur test, probabilités calibrées) |
 | 08 — Data Mining | ✅ Terminé (ACP, clustering k=4, CAH, t-SNE) |
-| 05 — Application web | ✅ Terminé (3 pages, modèle calibré) |
-| 06 — Rapport | 🚧 Docs techniques ETL/EDA et Entrepôt/Power BI générées |
+| 05 — Application web | ✅ Terminé (7 pages, bilingue FR/EN, modèle calibré + SHAP, [déployée](https://brfss-heart-analytics-5ynwd6cpmlnwsa3nvcv6h8.streamlit.app/)) |
+| 06 — Rapport | ✅ Docs techniques générées pour tous les modules (ETL/EDA, Entrepôt/Power BI, Data Mining, ML, Application web) + guide utilisateur |
 | 07 — Présentation | 🔜 À faire |
 
 ## Livrables
@@ -107,4 +113,4 @@ python explore_warehouse.py fact_respondent  # aperçu
 1. Ce dépôt GitHub, public et documenté
 2. Le rapport PDF (`06_rapport/`)
 3. Le support de présentation (`07_presentation/`)
-4. L'URL publique de l'application web _(à compléter après déploiement)_
+4. L'application web déployée : <https://brfss-heart-analytics-5ynwd6cpmlnwsa3nvcv6h8.streamlit.app/>
