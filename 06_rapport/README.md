@@ -10,6 +10,7 @@ diverger du code, et aucun chiffre n'est écrit en dur.
 
 | Générateur | PDF produit |
 |---|---|
+| `_build_doc_pdf_rapport_general.py` | **Rapport général** — synthèse de tout le projet |
 | `_build_doc_pdf_cadrage.py` | Documentation de cadrage |
 | `_build_doc_pdf_eda.py` | Documentation technique — ETL & EDA |
 | `_build_doc_pdf_dwh_powerbi.py` | Documentation technique — Star Schema & Power BI |

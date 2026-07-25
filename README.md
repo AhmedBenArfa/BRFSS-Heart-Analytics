@@ -105,7 +105,7 @@ cd ../06_rapport && python _build_doc_pdf_webapp_technique.py
 | 04 — Machine Learning | ✅ Terminé (XGBoost, ROC-AUC 0,851 sur test, probabilités calibrées) |
 | 08 — Data Mining | ✅ Terminé (ACP, clustering k=4, CAH, t-SNE) |
 | 05 — Application web | ✅ Terminé (7 pages, bilingue FR/EN, modèle calibré + SHAP, [déployée](https://brfss-heart-analytics-5ynwd6cpmlnwsa3nvcv6h8.streamlit.app/)) |
-| 06 — Rapport | ✅ Docs techniques générées pour tous les modules (ETL/EDA, Entrepôt/Power BI, Data Mining, ML, Application web) + guide utilisateur |
+| 06 — Rapport | ✅ Rapport général + docs techniques de tous les modules (ETL/EDA, Entrepôt/Power BI, Data Mining, ML, Application web) + guide utilisateur |
 | 07 — Présentation | 🔜 À faire |
 
 ## Livrables

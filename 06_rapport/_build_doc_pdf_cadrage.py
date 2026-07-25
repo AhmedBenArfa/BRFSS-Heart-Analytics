@@ -44,10 +44,14 @@ FICHIERS = [
 ]
 
 
+AUTEUR = "Ahmed Ben Arfa"
+
+
 class Doc(FPDF):
     def __init__(self, pied: str):
         super().__init__(orientation="P", unit="mm", format="A4")
         self.pied = pied
+        self._byline_fait = False
         self.set_auto_page_break(auto=True, margin=16)
         self.add_font("DJ", "", str(DOSSIER_POLICES / "DejaVuSans.ttf"))
         self.add_font("DJ", "B", str(DOSSIER_POLICES / "DejaVuSans-Bold.ttf"))
@@ -74,6 +78,12 @@ class Doc(FPDF):
         self.set_text_color(*MARINE)
         self.multi_cell(0, 11, texte)
         self.ln(1)
+        # Signature de l'auteur, sous le titre du document (une seule fois).
+        if not self._byline_fait:
+            self.set_font("DJ", "I", 9.5)
+            self.set_text_color(*GRIS)
+            self.multi_cell(0, 5, f"Réalisé par {AUTEUR}")
+            self._byline_fait = True
         y = self.get_y()
         self.set_draw_color(*ACCENT)
         self.set_line_width(0.8)
