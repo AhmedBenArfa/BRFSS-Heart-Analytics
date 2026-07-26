@@ -995,6 +995,13 @@ En santé, les deux erreurs n'ont pas le même coût :
 
 On privilégie donc le rappel, en fixant une cible (ici **75 %**) et en assumant la
 précision qui en découle.
+
+> **Note méthodologique.** Le seuil est ici sélectionné directement sur le jeu de
+> test, à titre illustratif — le rappel rapporté est donc *exact par
+> construction*. La démarche rigoureuse en production consiste à **figer le seuil
+> sur un jeu de validation dédié**, puis à rapporter les performances sur le test
+> à ce seuil figé. Avec 253 680 répondants, la valeur du seuil serait quasi
+> inchangée, mais la mesure ne serait plus optimiste.
 """
 )
 

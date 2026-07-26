@@ -769,6 +769,13 @@ def contenu(pdf: Rapport, meta: dict) -> None:
     )
     pdf.figure(FIG / "ml" / "03_seuil_confusion.png",
                "Matrice de confusion au seuil de décision retenu.", largeur=145)
+    pdf.texte(
+        "Note méthodologique : ce seuil est ici sélectionné directement sur le jeu "
+        "de test, à titre illustratif. En production, la démarche rigoureuse "
+        "consiste à le figer sur un jeu de validation dédié, puis à rapporter les "
+        "performances sur le test à ce seuil figé — la valeur resterait quasi "
+        "inchangée, mais la mesure ne serait plus optimiste par construction."
+    )
     pdf.titre2("9.7", "Calibration des probabilités")
     pdf.texte(
         f"La pondération des classes améliore le rappel mais déforme l'échelle des "

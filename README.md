@@ -102,7 +102,7 @@ cd ../06_rapport && python _build_doc_pdf_webapp_technique.py
 | 01 — ETL + EDA | ✅ Terminé |
 | 02 — Entrepôt de données | ✅ Terminé |
 | 03 — Power BI | ✅ Terminé (rapport 6 pages, captures dans `03_power_bi/screenshots/`) |
-| 04 — Machine Learning | ✅ Terminé (XGBoost, ROC-AUC 0,851 sur test, probabilités calibrées) |
+| 04 — Machine Learning | ✅ Terminé — XGBoost calibré · ROC-AUC 0,851 · PR-AUC 0,371 (hasard : 0,094) · seuil 0,127 pour un rappel de 75 % (précision 27 %) |
 | 08 — Data Mining | ✅ Terminé (ACP, clustering k=4, CAH, t-SNE) |
 | 05 — Application web | ✅ Terminé (7 pages, bilingue FR/EN, modèle calibré + SHAP, [déployée](https://brfss-heart-analytics-5ynwd6cpmlnwsa3nvcv6h8.streamlit.app/)) |
 | 06 — Rapport | ✅ Rapport général + docs techniques de tous les modules (ETL/EDA, Entrepôt/Power BI, Data Mining, ML, Application web) + guide utilisateur |
