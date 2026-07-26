@@ -17,6 +17,25 @@ son profil de santé déclaré (tension, cholestérol, IMC, tabac, activité phy
 diabète, état de santé perçu, données socio-démographiques), et identifier les
 facteurs les plus déterminants.
 
+## Résultats
+
+Modèle retenu : **XGBoost pondéré**, probabilités **calibrées** (isotonique).
+
+| Métrique | Valeur | Référence |
+|---|---|---|
+| ROC-AUC (test) | 0,851 | 0,500 (hasard) |
+| PR-AUC (test) | 0,371 | 0,094 (prévalence) |
+| Rappel @ seuil 0,127 | 75,4 % | — |
+| Précision @ seuil 0,127 | 26,7 % | — |
+
+Sur les **50 736 répondants** du jeu de test : **3 601 cas détectés** sur 4 779,
+1 178 manqués, 9 903 fausses alertes.
+
+Le **seuil de décision (0,127)** est choisi séparément du modèle : le seuil par
+défaut de 0,5 ne détecterait qu'une fraction des cas sur une cible à 9,42 % de
+positifs. *(Seuil ici sélectionné sur le test à titre illustratif ; en production
+il serait figé sur un jeu de validation dédié.)*
+
 ## Source des données
 
 - **Jeu de données** : [Heart Disease Health Indicators Dataset](https://www.kaggle.com/datasets/alexteboul/heart-disease-health-indicators-dataset) (Kaggle)
