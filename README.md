@@ -33,7 +33,9 @@ Sur les **50 736 répondants** du jeu de test : **3 601 cas détectés** sur 4 7
 
 Le **seuil de décision (0,127)** est choisi séparément du modèle : le seuil par
 défaut de 0,5 ne détecterait qu'une fraction des cas sur une cible à 9,42 % de
-positifs. *(Seuil ici sélectionné sur le test à titre illustratif ; en production
+positifs. Le **rappel cible de 75 %** traduit un arbitrage de dépistage : un cas
+manqué coûte plus qu'une fausse alerte, qui ne déclenche qu'une consultation de
+contrôle. *(Seuil ici sélectionné sur le test à titre illustratif ; en production
 il serait figé sur un jeu de validation dédié.)*
 
 ## Source des données
