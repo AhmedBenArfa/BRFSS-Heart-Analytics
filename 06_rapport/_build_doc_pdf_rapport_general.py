@@ -770,6 +770,30 @@ def contenu(pdf: Rapport, meta: dict) -> None:
     pdf.figure(FIG / "ml" / "03_seuil_confusion.png",
                "Matrice de confusion au seuil de décision retenu.", largeur=145)
     pdf.texte(
+        "Pourquoi viser 75 % précisément, et non 85 % ? Parce que monter plus haut "
+        "se paie en fausses alertes, avec des rendements décroissants. Le tableau "
+        "ci-dessous lit la courbe précision-rappel du modèle sur le jeu de test."
+    )
+    pdf.tableau(
+        "Compromis précision / rappel selon la cible (jeu de test)",
+        ["Cible rappel", "Seuil", "Précision", "Détectés", "Manqués", "F. alertes"],
+        [
+            ["70 %", "0,147", "29,0 %", "3 346", "1 433", "8 176"],
+            ["75 %", "0,127", "26,7 %", "3 601", "1 178", "9 903"],
+            ["80 %", "0,109", "25,0 %", "3 824", "955", "11 495"],
+            ["85 %", "0,082", "22,5 %", "4 067", "712", "13 991"],
+            ["90 %", "0,054", "20,1 %", "4 305", "474", "17 110"],
+        ],
+        [28, 22, 26, 26, 24, 30],
+        ["L", "R", "R", "R", "R", "R"], francise=False,
+    )
+    pdf.texte(
+        "Passer de 75 % à 85 % ne récupère que 466 cas supplémentaires mais ajoute "
+        "4 088 fausses alertes — près de 9 par cas gagné, tandis que la précision "
+        "tombe de 27 % à 22 %. 75 % est le point d'équilibre avant que la charge de "
+        "fausses alertes ne devienne disproportionnée."
+    )
+    pdf.texte(
         "Note méthodologique : ce seuil est ici sélectionné directement sur le jeu "
         "de test, à titre illustratif. En production, la démarche rigoureuse "
         "consiste à le figer sur un jeu de validation dédié, puis à rapporter les "

@@ -339,6 +339,13 @@ def construire(meta: dict, stats: dict) -> Rapport:
         "risque coûte plus cher que recommander une vérification inutile."
         .replace(",", " ")
     )
+    pdf.texte(
+        "La cible de 75 % est un point d'équilibre, non un chiffre arbitraire : "
+        "lue sur la courbe précision-rappel du jeu de test, viser 85 % ne "
+        "récupérerait que 466 cas de plus (712 manqués au lieu de 1 178) au prix de "
+        "4 088 fausses alertes supplémentaires (9 903 → 13 991) — près de 9 fausses "
+        "alertes par cas gagné. Au-delà, les rendements décroissent nettement."
+    )
 
     # === 4. Calibration ==================================================
     pdf.titre1("4. Calibration des probabilités")

@@ -524,6 +524,23 @@ ul.points li b{color:var(--primary)}
   </div>
 </div></div>
 
+<!-- ML why 75 -->
+<div class="slide"><div class="slide-content">
+  <div class="eyebrow">ML · Pourquoi 75 % et pas 85 % ?</div>
+  <h2>Les rendements <span class="grad">décroissent</span></h2>
+  <table class="mtable">
+    <thead><tr><th>Cible rappel</th><th>Seuil</th><th>Précision</th><th>Détectés</th><th>Manqués</th><th>Fausses alertes</th></tr></thead>
+    <tbody>
+      <tr><td>70 %</td><td>0,147</td><td>29,0 %</td><td>3 346</td><td>1 433</td><td>8 176</td></tr>
+      <tr class="hl2"><td>75 % (retenu)</td><td>0,127</td><td>26,7 %</td><td>3 601</td><td>1 178</td><td>9 903</td></tr>
+      <tr><td>80 %</td><td>0,109</td><td>25,0 %</td><td>3 824</td><td>955</td><td>11 495</td></tr>
+      <tr><td>85 %</td><td>0,082</td><td>22,5 %</td><td>4 067</td><td>712</td><td>13 991</td></tr>
+      <tr><td>90 %</td><td>0,054</td><td>20,1 %</td><td>4 305</td><td>474</td><td>17 110</td></tr>
+    </tbody>
+  </table>
+  <div class="cap">Passer de 75 % à 85 % ne gagne que <b style="color:var(--text)">466 cas</b> mais ajoute <b style="color:var(--text)">4 088 fausses alertes</b> (~9 par cas gagné) — précision 27 % → 22 %. 75 % attrape les trois quarts des cas sans noyer le signal.</div>
+</div></div>
+
 <!-- 27 ML calibration KEY -->
 <div class="slide"><div class="slide-content">
   <div class="eyebrow">ML · Calibration des probabilités</div>
