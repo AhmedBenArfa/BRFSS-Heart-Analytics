@@ -687,9 +687,10 @@ TEXTES: dict[str, dict[str, str]] = {
               "une vérification inutile. La contrepartie est une précision de "
               "**{precision}** : parmi les profils signalés, une minorité "
               "seulement sera effectivement concernée.\n\nCette cible de 75 % est "
-              "un point d'équilibre : viser 85 % ne récupérerait qu'environ 470 "
+              "un compromis assumé : viser 85 % ne récupérerait qu'environ 470 "
               "cas de plus, mais générerait près de 4 000 fausses alertes "
-              "supplémentaires — les rendements décroissent.",
+              "supplémentaires — au-delà, le coût marginal par cas devient "
+              "difficile à justifier.",
         "en": "The model produces a **continuous probability**. To flag a "
               "profile you need a threshold — and the default (50%) is "
               "irrelevant when only {prev} of the population is concerned.\n\n"
@@ -698,9 +699,10 @@ TEXTES: dict[str, dict[str, str]] = {
               "an at-risk person costs more than recommending an unnecessary "
               "check. The counterpart is a precision of **{precision}**: among "
               "flagged profiles, only a minority will actually be concerned.\n\n"
-              "This 75% target is a balance point: aiming for 85% would recover "
+              "This 75% target is a chosen trade-off: aiming for 85% would recover "
               "only about 470 more cases but generate nearly 4,000 additional "
-              "false alerts — diminishing returns.",
+              "false alerts — beyond it, the marginal cost per case becomes hard "
+              "to justify.",
     },
     "met.seuil_info": {
         "fr": "Choisir le modèle et choisir le seuil sont **deux décisions "

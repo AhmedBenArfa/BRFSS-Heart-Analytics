@@ -340,11 +340,12 @@ def construire(meta: dict, stats: dict) -> Rapport:
         .replace(",", " ")
     )
     pdf.texte(
-        "La cible de 75 % est un point d'équilibre, non un chiffre arbitraire : "
+        "La cible de 75 % est un compromis assumé, non un chiffre arbitraire : "
         "lue sur la courbe précision-rappel du jeu de test, viser 85 % ne "
         "récupérerait que 466 cas de plus (712 manqués au lieu de 1 178) au prix de "
         "4 088 fausses alertes supplémentaires (9 903 → 13 991) — près de 9 fausses "
-        "alertes par cas gagné. Au-delà, les rendements décroissent nettement."
+        "alertes par cas gagné. Au-delà, le coût marginal par cas récupéré devient "
+        "difficile à justifier pour un outil de dépistage."
     )
 
     # === 4. Calibration ==================================================

@@ -38,8 +38,9 @@ manqué coûte plus qu'une fausse alerte (une consultation de contrôle) — mai
 au prix d'un déluge d'alertes : viser **85 %** ne récupérerait que **466 cas
 supplémentaires** (712 manqués au lieu de 1 178) au prix de **4 088 fausses
 alertes de plus** (9 903 → 13 991, précision 27 % → 22 %), soit près de 9 fausses
-alertes par cas gagné. 75 % est le point d'équilibre avant que les rendements ne
-décroissent. *(Seuil ici sélectionné sur le test à titre illustratif ; en
+alertes par cas gagné. 75 % est le **compromis retenu** : au-delà, le coût
+marginal par cas récupéré devient difficile à justifier pour un outil de
+dépistage. *(Seuil ici sélectionné sur le test à titre illustratif ; en
 production il serait figé sur un jeu de validation dédié.)*
 
 ## Source des données

@@ -46,7 +46,9 @@ atteint chaque cible de rappel :
 Les rendements décroissent : passer de 75 % à 85 % ne récupère que **466 cas
 supplémentaires** mais coûte **4 088 fausses alertes de plus** (~9 par cas gagné).
 75 % attrape les trois quarts des cas tout en gardant une charge de fausses
-alertes soutenable — d'où ce point d'équilibre.
+alertes soutenable : c'est le **compromis retenu**, au-delà duquel le coût
+marginal par cas récupéré devient difficile à justifier pour un outil de
+dépistage.
 
 *(Compromis lu par inférence sur le modèle sauvegardé, sans ré-entraînement. Le
 seuil retenu est ici sélectionné sur le test à titre illustratif ; en production

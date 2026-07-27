@@ -790,8 +790,9 @@ def contenu(pdf: Rapport, meta: dict) -> None:
     pdf.texte(
         "Passer de 75 % à 85 % ne récupère que 466 cas supplémentaires mais ajoute "
         "4 088 fausses alertes — près de 9 par cas gagné, tandis que la précision "
-        "tombe de 27 % à 22 %. 75 % est le point d'équilibre avant que la charge de "
-        "fausses alertes ne devienne disproportionnée."
+        "tombe de 27 % à 22 %. 75 % est le compromis retenu : au-delà, le coût "
+        "marginal par cas récupéré devient difficile à justifier pour un outil de "
+        "dépistage."
     )
     pdf.texte(
         "Note méthodologique : ce seuil est ici sélectionné directement sur le jeu "
