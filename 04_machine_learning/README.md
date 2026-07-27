@@ -29,3 +29,25 @@ laissé à 0,5, car en dépistage un faux négatif (cas manqué) coûte plus qu'
 faux positif (vérification inutile). Probabilités **calibrées** : la moyenne
 prédite (~9,4 %) colle à la prévalence réelle, contre une surestimation ×3,7
 avant calibration.
+
+### Pourquoi un rappel de 75 % ? Le compromis, chiffré
+
+Sur le jeu de test (50 736 lignes, 4 779 positifs), performances au seuil qui
+atteint chaque cible de rappel :
+
+| Cible rappel | Seuil | Précision | Cas détectés | Manqués | Fausses alertes |
+|---|---|---|---|---|---|
+| 70 % | 0,147 | 29,0 % | 3 346 | 1 433 | 8 176 |
+| **75 %** | **0,127** | **26,7 %** | **3 601** | **1 178** | **9 903** |
+| 80 % | 0,109 | 25,0 % | 3 824 | 955 | 11 495 |
+| 85 % | 0,082 | 22,5 % | 4 067 | 712 | 13 991 |
+| 90 % | 0,054 | 20,1 % | 4 305 | 474 | 17 110 |
+
+Les rendements décroissent : passer de 75 % à 85 % ne récupère que **466 cas
+supplémentaires** mais coûte **4 088 fausses alertes de plus** (~9 par cas gagné).
+75 % attrape les trois quarts des cas tout en gardant une charge de fausses
+alertes soutenable — d'où ce point d'équilibre.
+
+*(Compromis lu par inférence sur le modèle sauvegardé, sans ré-entraînement. Le
+seuil retenu est ici sélectionné sur le test à titre illustratif ; en production
+il serait figé sur un jeu de validation dédié.)*
